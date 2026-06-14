@@ -207,7 +207,7 @@ textarea {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.72fr);
-  align-items: center;
+  align-items: start;
   gap: 58px;
   min-height: calc(100vh - 96px);
   padding: 96px 0 80px;
@@ -413,7 +413,9 @@ h1 {
 
 .heroShowcase {
   position: relative;
-  min-height: 580px;
+  align-self: start;
+  min-height: 520px;
+  margin-top: 8px;
   perspective: 1200px;
 }
 
@@ -430,10 +432,10 @@ h1 {
 
 .profilePanel {
   position: absolute;
-  inset: 56px 0 auto;
+  inset: 0 0 auto;
   z-index: 1;
   display: grid;
-  min-height: 390px;
+  min-height: 360px;
   align-content: center;
   padding: 42px;
   border: 1px solid rgba(244, 241, 223, 0.18);
@@ -504,7 +506,7 @@ h1 {
   position: absolute;
   left: 24px;
   right: 24px;
-  bottom: 22px;
+  bottom: 18px;
   z-index: 3;
   display: grid;
   grid-template-columns: 118px minmax(0, 1fr);
@@ -1072,12 +1074,13 @@ h1 {
   }
 
   .heroShowcase {
-    min-height: 560px;
+    min-height: 500px;
+    margin-top: 0;
   }
 
   .profilePanel {
-    inset: 44px 0 auto;
-    min-height: 360px;
+    inset: 0 0 auto;
+    min-height: 340px;
   }
 
   .expertiseGrid,
@@ -1175,11 +1178,11 @@ h1 {
   }
 
   .heroShowcase {
-    min-height: 520px;
+    min-height: 470px;
   }
 
   .profilePanel {
-    min-height: 330px;
+    min-height: 310px;
     padding: 28px;
     border-radius: 32px;
   }
@@ -1826,5 +1829,165 @@ h1 {
   .exploreCard,
   .hobbyCard {
     padding: 20px;
+  }
+}
+
+
+/* Horizontal hero exploration: replaces right-side floating cards */
+.heroExploreRibbon {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 760px;
+  margin-top: 18px;
+  padding: 10px;
+  border: 1px solid rgba(215, 189, 122, 0.24);
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(246, 239, 220, 0.74));
+  box-shadow: 0 20px 54px rgba(16, 42, 67, 0.12);
+  overflow: hidden;
+}
+
+.heroExploreRibbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.72) 42%, transparent 70%);
+  transform: translateX(-110%);
+  animation: ribbonShine 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.heroExploreRibbon a {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: center;
+  min-height: 76px;
+  padding: 14px;
+  border-radius: 20px;
+  color: var(--navy-950);
+  transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.heroExploreRibbon a:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 14px 30px rgba(16, 42, 67, 0.12);
+}
+
+.heroExploreRibbon a span {
+  display: inline-grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(9, 35, 59, 0.12);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.heroExploreRibbon a strong {
+  color: var(--navy-950);
+  font-size: 0.98rem;
+  line-height: 1.15;
+}
+
+.heroExploreRibbon a small {
+  color: rgba(6, 22, 38, 0.64);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 22px;
+  color: rgba(244, 241, 223, 0.72);
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.scrollCue:hover {
+  color: var(--gold-300);
+  transform: translateY(2px);
+}
+
+.scrollCue i {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(215, 189, 122, 0.34);
+  border-radius: 999px;
+  font-style: normal;
+  animation: scrollNudge 1.9s ease-in-out infinite;
+}
+
+@keyframes ribbonShine {
+  0%,
+  38% {
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+
+  48% {
+    opacity: 1;
+  }
+
+  66%,
+  100% {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+}
+
+@keyframes scrollNudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@media (max-width: 1020px) {
+  .heroExploreRibbon {
+    max-width: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .heroExploreRibbon {
+    grid-template-columns: 1fr;
+    border-radius: 24px;
+  }
+
+  .heroExploreRibbon a {
+    min-height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroExploreRibbon::before,
+  .scrollCue i {
+    animation: none !important;
   }
 }

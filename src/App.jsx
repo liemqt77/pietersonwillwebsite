@@ -345,6 +345,29 @@ function App() {
               <span>Odoo Support</span>
             </div>
           </div>
+
+          <div className="heroExploreRibbon" aria-label="Explore portfolio shortcuts">
+            <a href="#projects">
+              <span>01</span>
+              <strong>Projects</strong>
+              <small>Real digital works</small>
+            </a>
+            <a href={profile.businessWebsite} target="_blank" rel="noreferrer">
+              <span>02</span>
+              <strong>Pieter Joki</strong>
+              <small>My business service</small>
+            </a>
+            <a href="#personal">
+              <span>03</span>
+              <strong>Personal Side</strong>
+              <small>Riding, travel, books</small>
+            </a>
+          </div>
+
+          <a className="scrollCue" href="#expertise" aria-label="Scroll to expertise section">
+            <span>Scroll to explore</span>
+            <i aria-hidden="true">↓</i>
+          </a>
         </div>
 
         <aside className="heroShowcase" data-reveal>
@@ -366,15 +389,6 @@ function App() {
             </div>
           </a>
 
-          <div className="floatingCard top">
-            <span>Core Role</span>
-            <strong>IT Operations & Development</strong>
-          </div>
-
-          <div className="floatingCard bottom">
-            <span>Personal Side</span>
-            <strong>Motorcycle Riding • Traveling • Reading Books</strong>
-          </div>
         </aside>
       </section>
 
