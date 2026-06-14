@@ -13,7 +13,8 @@ const profile = {
   github: 'https://www.github.com/liemqt77',
   businessWebsite: 'https://websitepieter.vercel.app/',
   businessName: 'Pieter Joki',
-  businessDescription: 'Professional academic and digital support service'
+  businessDescription: 'Professional academic and digital support service',
+  motto: 'If the scope and budget align, I’m ready to make it happen.'
 }
 
 const navItems = [
@@ -177,7 +178,7 @@ const exploreCards = [
 const hobbies = [
   {
     icon: '🏍️',
-    title: 'Motoran',
+    title: 'Motorcycle Riding',
     text: 'Enjoying rides as a way to refresh ideas, explore places, and keep a balanced lifestyle.'
   },
   {
@@ -187,7 +188,7 @@ const hobbies = [
   },
   {
     icon: '📚',
-    title: 'Membaca Buku',
+    title: 'Reading Books',
     text: 'Reading books to expand knowledge, improve communication, and build sharper problem-solving habits.'
   }
 ]
@@ -309,6 +310,10 @@ function App() {
       >
         <div className="heroContent" data-reveal>
           <p className="eyebrow">Personal Portfolio • Digital Solution Specialist</p>
+          <div className="heroMotto" aria-label="Personal motto">
+            <span>Motto</span>
+            <strong>{profile.motto}</strong>
+          </div>
           <h1>
             Hi, I’m Williem Pieterson Junior.
           </h1>
@@ -368,7 +373,7 @@ function App() {
 
           <div className="floatingCard bottom">
             <span>Personal Side</span>
-            <strong>Motoran • Traveling • Books</strong>
+            <strong>Motorcycle Riding • Traveling • Reading Books</strong>
           </div>
         </aside>
       </section>

@@ -233,6 +233,41 @@ textarea {
   z-index: 1;
 }
 
+.heroMotto {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 0 24px;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid rgba(214, 168, 79, 0.32);
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(246, 239, 220, 0.72));
+  box-shadow: 0 14px 38px rgba(16, 42, 67, 0.08);
+}
+
+.heroMotto span {
+  display: inline-grid;
+  place-items: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heroMotto strong {
+  color: var(--navy-950);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  font-weight: 800;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -1773,6 +1808,17 @@ h1 {
   .whatsappIconWrap {
     width: 46px;
     height: 46px;
+  }
+
+  .heroMotto {
+    align-items: flex-start;
+    flex-direction: column;
+    border-radius: 22px;
+    padding: 14px;
+  }
+
+  .heroMotto strong {
+    font-size: 0.92rem;
   }
 }
 
