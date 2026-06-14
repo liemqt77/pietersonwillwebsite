@@ -1213,3 +1213,572 @@ h1 {
     transform: none;
   }
 }
+
+
+/* Light professional theme override — Pieter Joki aligned */
+:root {
+  --navy-950: #102a43;
+  --navy-900: #123050;
+  --navy-850: #17456f;
+  --navy-800: #1f5f8b;
+  --navy-700: #2b78a6;
+  --ivory-50: #fffef8;
+  --ivory-100: #f7f3e8;
+  --ivory-200: #ebe3cd;
+  --gold-300: #d6a84f;
+  --gold-400: #b98422;
+  --slate-300: #d7e0e8;
+  --slate-500: #5f7284;
+  --line: rgba(18, 48, 80, 0.12);
+  --shadow: 0 26px 72px rgba(16, 42, 67, 0.12);
+  color: var(--navy-950);
+  background: #f8faf6;
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(214, 168, 79, 0.22), transparent 28rem),
+    radial-gradient(circle at 88% 2%, rgba(31, 95, 139, 0.18), transparent 34rem),
+    linear-gradient(135deg, #fffef8 0%, #f6f9fb 48%, #edf5f8 100%);
+  color: var(--navy-950);
+}
+
+body::before {
+  opacity: 0.58;
+  background-image:
+    linear-gradient(rgba(18, 48, 80, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 48, 80, 0.055) 1px, transparent 1px);
+}
+
+body::after {
+  background:
+    linear-gradient(90deg, rgba(255, 254, 248, 0.82), transparent 26%, transparent 74%, rgba(255, 254, 248, 0.82)),
+    radial-gradient(circle at center, transparent, rgba(18, 48, 80, 0.06));
+}
+
+.backgroundAurora {
+  background: radial-gradient(circle, rgba(214, 168, 79, 0.2), rgba(31, 95, 139, 0.14), transparent 67%);
+}
+
+.navbar {
+  border-color: rgba(18, 48, 80, 0.12);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 48px rgba(16, 42, 67, 0.12);
+}
+
+.brand,
+.navLinks a.active,
+.navLinks a:hover,
+.menuButton,
+.metricStrip strong,
+.profilePanel h2,
+.academicReferenceCard strong,
+.floatingCard strong,
+.sectionHeader h2,
+.contactPanel h2,
+.credentialCard h2,
+.expertiseCard h3,
+.projectCard h3,
+.skillCard h3,
+.timelineCard h3,
+.contactGrid strong,
+.footer {
+  color: var(--navy-950);
+}
+
+.brandMark,
+.timelineMarker span {
+  border-color: rgba(214, 168, 79, 0.42);
+  background:
+    radial-gradient(circle at 32% 20%, rgba(255, 254, 248, 0.8), transparent 32%),
+    linear-gradient(135deg, #f9f4e6, #dcecf4);
+  color: var(--navy-900);
+}
+
+.navLinks a {
+  color: rgba(16, 42, 67, 0.68);
+}
+
+.navLinks a:hover,
+.navLinks a.active {
+  background: rgba(214, 168, 79, 0.13);
+}
+
+.menuButton {
+  border-color: rgba(18, 48, 80, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 780px) {
+  .navLinks {
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .navLinks.open {
+    border-color: rgba(18, 48, 80, 0.12);
+  }
+}
+
+.hero::before {
+  background:
+    radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(214, 168, 79, 0.18), transparent 34%),
+    radial-gradient(circle, rgba(31, 95, 139, 0.1), transparent 66%);
+}
+
+h1 {
+  color: var(--navy-950);
+}
+
+.heroDescription,
+.sectionHeader p:not(.eyebrow),
+.contactPanel p,
+.credentialCard p,
+.profilePanel span,
+.expertiseCard p,
+.projectCard p,
+.timelineCard li,
+.timelineCard p {
+  color: rgba(16, 42, 67, 0.72);
+}
+
+.eyebrow,
+.profilePanel p,
+.academicReferenceCard span,
+.floatingCard span,
+.timelineTop p,
+.projectCategory,
+.contactGrid span,
+.footer a,
+.credentialCard a {
+  color: var(--gold-400) !important;
+}
+
+.eyebrow::before,
+.navLinks a.active::after {
+  background: linear-gradient(90deg, transparent, var(--gold-400));
+}
+
+.button.primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  box-shadow: 0 18px 40px rgba(31, 95, 139, 0.18);
+}
+
+.button.ghost {
+  border-color: rgba(18, 48, 80, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--navy-950);
+}
+
+.button.subtle {
+  border-color: rgba(214, 168, 79, 0.32);
+  background: rgba(214, 168, 79, 0.14);
+  color: var(--gold-400);
+}
+
+.button.ghost:hover,
+.button.subtle:hover {
+  border-color: rgba(18, 48, 80, 0.28);
+}
+
+.metricStrip div,
+.expertiseCard,
+.projectCard,
+.credentialCard,
+.skillCard,
+.timelineCard,
+.floatingCard,
+.academicReferenceCard,
+.contactGrid a {
+  border-color: rgba(18, 48, 80, 0.1);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(250, 247, 239, 0.82));
+  box-shadow: 0 18px 54px rgba(16, 42, 67, 0.1);
+}
+
+.metricStrip div:hover,
+.contactGrid a:hover,
+.magneticCard:hover,
+.timelineCard:hover {
+  border-color: rgba(214, 168, 79, 0.38);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(246, 239, 220, 0.9));
+}
+
+.metricStrip span,
+.academicReferenceCard small,
+.period {
+  color: rgba(16, 42, 67, 0.58);
+}
+
+.showcaseGlow {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(214, 168, 79, 0.22), transparent 42%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(31, 95, 139, 0.12));
+}
+
+.profilePanel {
+  border-color: rgba(18, 48, 80, 0.11);
+  background:
+    radial-gradient(circle at 24% 18%, rgba(214, 168, 79, 0.18), transparent 32%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(238, 246, 249, 0.88));
+  box-shadow: 0 30px 84px rgba(16, 42, 67, 0.14);
+}
+
+.profilePhoto,
+.academicReferenceCard img {
+  background: #ffffff;
+  border-color: rgba(214, 168, 79, 0.46);
+  box-shadow: 0 18px 44px rgba(16, 42, 67, 0.14);
+}
+
+.expertiseCard > span {
+  border-color: rgba(214, 168, 79, 0.42);
+  background: rgba(214, 168, 79, 0.1);
+  color: var(--gold-400);
+}
+
+.expertiseCard::after,
+.projectCard::after {
+  background: radial-gradient(circle, rgba(214, 168, 79, 0.14), transparent 62%);
+}
+
+.timeline::before {
+  background: linear-gradient(180deg, transparent, rgba(214, 168, 79, 0.48), transparent);
+}
+
+.tagList span,
+.stackList span,
+.skillCard span {
+  border-color: rgba(18, 48, 80, 0.1);
+  background: rgba(31, 95, 139, 0.08);
+  color: rgba(16, 42, 67, 0.78);
+}
+
+.skillCard span:hover {
+  background: rgba(214, 168, 79, 0.18);
+  color: var(--navy-950);
+}
+
+.projectIndex {
+  color: rgba(18, 48, 80, 0.08);
+}
+
+.contactPanel {
+  border-color: rgba(18, 48, 80, 0.1);
+  background:
+    radial-gradient(circle at 16% 14%, rgba(214, 168, 79, 0.18), transparent 36%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(237, 245, 248, 0.84));
+  box-shadow: var(--shadow);
+}
+
+.contactPanel::after {
+  color: rgba(18, 48, 80, 0.045);
+}
+
+/* Enhanced navigation, personal section, UX cards, and WhatsApp floating CTA */
+.navLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.navIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: var(--gold-400);
+  font-size: 0.76rem;
+  line-height: 1;
+}
+
+.exploreSection {
+  position: relative;
+  padding: 18px 0 70px;
+}
+
+.exploreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.exploreCard,
+.hobbyCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 24px;
+  border: 1px solid rgba(18, 48, 80, 0.1);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(250, 247, 239, 0.84));
+  box-shadow: 0 18px 54px rgba(16, 42, 67, 0.1);
+}
+
+.exploreIcon,
+.hobbyIcon,
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(214, 168, 79, 0.34);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.86), transparent 40%),
+    linear-gradient(135deg, rgba(214, 168, 79, 0.18), rgba(31, 95, 139, 0.08));
+  box-shadow: 0 14px 34px rgba(16, 42, 67, 0.1);
+}
+
+.exploreCard h3,
+.hobbyCard h3 {
+  margin-bottom: 8px;
+  color: var(--navy-950);
+  font-size: 1.08rem;
+  letter-spacing: -0.035em;
+}
+
+.exploreCard p,
+.hobbyCard p {
+  margin-bottom: 0;
+  color: rgba(16, 42, 67, 0.7);
+  line-height: 1.7;
+}
+
+.expertiseCard .cardIcon {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 46px;
+  height: 46px;
+}
+
+.skillCard h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skillCard h3 span {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(214, 168, 79, 0.34);
+  border-radius: 12px;
+  background: rgba(214, 168, 79, 0.1);
+  color: var(--gold-400);
+  font-size: 0.92rem;
+}
+
+.personalSection {
+  overflow: hidden;
+}
+
+.personalSection::before {
+  content: "";
+  position: absolute;
+  top: 6rem;
+  right: -9rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 168, 79, 0.16), transparent 66%);
+  pointer-events: none;
+}
+
+.hobbyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hobbyCard {
+  min-height: 220px;
+  grid-template-columns: 1fr;
+  transition: transform 260ms ease, border-color 260ms ease, background 260ms ease;
+}
+
+.hobbyCard:hover,
+.exploreCard:hover {
+  border-color: rgba(214, 168, 79, 0.38);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(246, 239, 220, 0.9));
+}
+
+.businessActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.businessActions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid rgba(18, 48, 80, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--navy-950) !important;
+  font-weight: 900;
+  text-decoration: none;
+  text-underline-offset: 0;
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.businessActions a:first-child {
+  background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+  color: #ffffff !important;
+}
+
+.businessActions a:hover {
+  transform: translateY(-3px);
+  border-color: rgba(214, 168, 79, 0.38);
+}
+
+.contactGrid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.whatsappFloat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 10px 10px 18px;
+  border: 1px solid rgba(18, 48, 80, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--navy-950);
+  box-shadow: 0 22px 62px rgba(16, 42, 67, 0.22);
+  backdrop-filter: blur(18px) saturate(150%);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.whatsappFloat:hover {
+  transform: translateY(-5px);
+  border-color: rgba(37, 211, 102, 0.46);
+  box-shadow: 0 28px 72px rgba(16, 42, 67, 0.26);
+}
+
+.whatsappPulse {
+  position: absolute;
+  inset: -7px;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(37, 211, 102, 0.16);
+  animation: whatsappPulse 2.2s ease-in-out infinite;
+}
+
+.whatsappCopy {
+  display: grid;
+  gap: 2px;
+  min-width: 116px;
+}
+
+.whatsappCopy small {
+  color: rgba(16, 42, 67, 0.58);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.whatsappCopy strong {
+  color: var(--navy-950);
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.whatsappIconWrap {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  box-shadow: 0 16px 34px rgba(37, 211, 102, 0.32);
+}
+
+.whatsappIconWrap svg {
+  display: block;
+  width: 29px;
+  height: 29px;
+  fill: currentColor;
+}
+
+@keyframes whatsappPulse {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.1;
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 1100px) {
+  .contactGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1020px) {
+  .exploreGrid,
+  .hobbyGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .navLinks a {
+    justify-content: flex-start;
+  }
+
+  .exploreSection {
+    padding: 0 0 52px;
+  }
+
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .whatsappFloat {
+    right: 14px;
+    bottom: 14px;
+    min-height: 58px;
+    padding: 8px;
+  }
+
+  .whatsappCopy {
+    display: none;
+  }
+
+  .whatsappIconWrap {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 430px) {
+  .exploreCard,
+  .hobbyCard {
+    padding: 20px;
+  }
+}

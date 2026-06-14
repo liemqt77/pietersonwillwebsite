@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
-import academicLogo from './assets/academic-partner-reference.png'
+import businessPreview from './assets/pieter-joki-academic-partner.png'
 import profilePhoto from './assets/fotowill.png'
 
 const profile = {
@@ -11,31 +11,37 @@ const profile = {
   phone: '+62 877-6592-8173',
   linkedin: 'https://www.linkedin.com/in/liempy',
   github: 'https://www.github.com/liemqt77',
-  academicPartner: 'https://websitepieter.vercel.app/'
+  businessWebsite: 'https://websitepieter.vercel.app/',
+  businessName: 'Pieter Joki',
+  businessDescription: 'Professional academic and digital support service'
 }
 
 const navItems = [
-  { label: 'Home', href: '#home' },
-  { label: 'Expertise', href: '#expertise' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' }
+  { label: 'Home', href: '#home', icon: '⌂' },
+  { label: 'Expertise', href: '#expertise', icon: '✦' },
+  { label: 'Experience', href: '#experience', icon: '◷' },
+  { label: 'Projects', href: '#projects', icon: '▣' },
+  { label: 'Skills', href: '#skills', icon: '⚙' },
+  { label: 'Personal', href: '#personal', icon: '♡' },
+  { label: 'Contact', href: '#contact', icon: '✉' }
 ]
 
 const expertise = [
   {
     number: '01',
+    icon: '🛠️',
     title: 'IT Operations & ERP',
     text: 'Managing digital operations, Odoo ERP, vendor coordination, infrastructure, software maintenance, and hardware support.'
   },
   {
     number: '02',
+    icon: '💻',
     title: 'Web & App Development',
     text: 'Developing websites, dashboards, transaction systems, Android applications, and business tools using modern technologies.'
   },
   {
     number: '03',
+    icon: '🎓',
     title: 'Technology Education',
     text: 'Teaching programming, informatics, robotics logic, AI fundamentals, game development, and data science foundations.'
   }
@@ -131,17 +137,68 @@ const projects = [
 const skillGroups = [
   {
     title: 'Programming',
+    icon: '⌘',
     items: ['React.js', 'Node.js', 'JavaScript', 'Python', 'PHP', 'Kotlin', 'Java', 'Dart', 'Flutter', 'Lua', 'C/C++']
   },
   {
     title: 'Database & Systems',
+    icon: '▦',
     items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQL Server', 'Microsoft Access', 'Supabase', 'Odoo ERP']
   },
   {
     title: 'Tools',
+    icon: '✺',
     items: ['WordPress', 'Canva', 'Xendit', 'Kommo AI', 'Google Workspace', 'Microsoft Office', 'SPSS', 'ArcGIS']
   }
 ]
+
+const exploreCards = [
+  {
+    icon: '🚀',
+    title: 'See real projects',
+    text: 'Browse systems, websites, mobile apps, and operational tools I have worked on.',
+    href: '#projects'
+  },
+  {
+    icon: '🏢',
+    title: 'Visit my business',
+    text: 'Open Pieter Joki as my professional academic and digital support service.',
+    href: profile.businessWebsite,
+    external: true
+  },
+  {
+    icon: '☕',
+    title: 'Know my personal side',
+    text: 'A short look at my hobbies, interests, and the things that keep me curious.',
+    href: '#personal'
+  }
+]
+
+const hobbies = [
+  {
+    icon: '🏍️',
+    title: 'Motoran',
+    text: 'Enjoying rides as a way to refresh ideas, explore places, and keep a balanced lifestyle.'
+  },
+  {
+    icon: '🧭',
+    title: 'Traveling',
+    text: 'Finding new environments, observing people, and collecting fresh perspectives from different places.'
+  },
+  {
+    icon: '📚',
+    title: 'Membaca Buku',
+    text: 'Reading books to expand knowledge, improve communication, and build sharper problem-solving habits.'
+  }
+]
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16.04 3.2A12.72 12.72 0 0 0 5.16 22.5L3.6 28.8l6.43-1.5A12.72 12.72 0 1 0 16.04 3.2Zm0 22.94c-2.03 0-3.92-.6-5.5-1.65l-.4-.25-3.82.9.92-3.72-.27-.42a10.22 10.22 0 1 1 9.07 5.14Zm5.78-7.66c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.52-.16-.74.16-.22.32-.85 1.05-1.04 1.27-.2.22-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.86-1.6-1.92-1.8-2.24-.18-.32-.02-.5.14-.65.14-.14.32-.38.48-.57.16-.2.22-.32.32-.54.1-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.02-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.12-1.14 2.72s1.17 3.15 1.33 3.37c.16.22 2.3 3.5 5.57 4.92.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38Z" />
+    </svg>
+  )
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -149,6 +206,14 @@ function App() {
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 })
 
   const year = useMemo(() => new Date().getFullYear(), [])
+  const whatsappLink = useMemo(() => {
+    const phoneNumber = profile.phone.replace(/\D/g, '')
+    const message = encodeURIComponent(
+      `Halo ${profile.businessName}, saya melihat website portfolio Williem dan ingin bertanya tentang layanan yang tersedia.`
+    )
+
+    return `https://wa.me/${phoneNumber}?text=${message}`
+  }, [])
 
   useEffect(() => {
     const revealElements = document.querySelectorAll('[data-reveal]')
@@ -226,7 +291,8 @@ function App() {
               onClick={closeMenu}
               className={activeSection === item.href.replace('#', '') ? 'active' : ''}
             >
-              {item.label}
+              <span className="navIcon" aria-hidden="true">{item.icon}</span>
+              <span>{item.label}</span>
             </a>
           ))}
         </nav>
@@ -255,8 +321,8 @@ function App() {
           <div className="heroActions">
             <a className="button primary" href="#projects">Explore Portfolio</a>
             <a className="button ghost" href={`mailto:${profile.email}`}>Start Collaboration</a>
-            <a className="button subtle" href={profile.academicPartner} target="_blank" rel="noreferrer">
-              Academic Partner Link
+            <a className="button subtle" href={profile.businessWebsite} target="_blank" rel="noreferrer">
+              Pieter Joki Website
             </a>
           </div>
 
@@ -286,12 +352,12 @@ function App() {
             <span>{profile.headline}</span>
           </div>
 
-          <a className="academicReferenceCard" href={profile.academicPartner} target="_blank" rel="noreferrer">
-            <img src={academicLogo} alt="Academic partner reference" />
+          <a className="academicReferenceCard" href={profile.businessWebsite} target="_blank" rel="noreferrer">
+            <img src={businessPreview} alt="Pieter Joki business website preview" />
             <div>
-              <span>Additional Link</span>
-              <strong>Academic Partner Website</strong>
-              <small>websitepieter.vercel.app</small>
+              <span>My Business</span>
+              <strong>{profile.businessName}</strong>
+              <small>{profile.businessDescription}</small>
             </div>
           </a>
 
@@ -301,10 +367,31 @@ function App() {
           </div>
 
           <div className="floatingCard bottom">
-            <span>Location</span>
-            <strong>{profile.location}</strong>
+            <span>Personal Side</span>
+            <strong>Motoran • Traveling • Books</strong>
           </div>
         </aside>
+      </section>
+
+      <section className="exploreSection" aria-label="Explore website highlights">
+        <div className="exploreGrid">
+          {exploreCards.map(card => (
+            <a
+              className="exploreCard magneticCard"
+              href={card.href}
+              key={card.title}
+              target={card.external ? '_blank' : undefined}
+              rel={card.external ? 'noreferrer' : undefined}
+              data-reveal
+            >
+              <span className="exploreIcon" aria-hidden="true">{card.icon}</span>
+              <div>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+              </div>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section id="expertise" className="section">
@@ -321,6 +408,7 @@ function App() {
           {expertise.map(item => (
             <article className="expertiseCard magneticCard" key={item.number} data-reveal>
               <span>{item.number}</span>
+              <div className="cardIcon" aria-hidden="true">{item.icon}</div>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </article>
@@ -397,10 +485,31 @@ function App() {
         <div className="skillGroups">
           {skillGroups.map(group => (
             <article className="skillCard" key={group.title} data-reveal>
-              <h3>{group.title}</h3>
+              <h3><span aria-hidden="true">{group.icon}</span>{group.title}</h3>
               <div>
                 {group.items.map(skill => <span key={skill}>{skill}</span>)}
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="personal" className="section personalSection">
+        <div className="sectionHeader" data-reveal>
+          <p className="eyebrow">Personal Side</p>
+          <h2>A friendly side behind the technical work.</h2>
+          <p>
+            I believe good digital work is not only about code and systems, but also curiosity,
+            discipline, communication, and a balanced personal perspective.
+          </p>
+        </div>
+
+        <div className="hobbyGrid">
+          {hobbies.map(hobby => (
+            <article className="hobbyCard magneticCard" key={hobby.title} data-reveal>
+              <span className="hobbyIcon" aria-hidden="true">{hobby.icon}</span>
+              <h3>{hobby.title}</h3>
+              <p>{hobby.text}</p>
             </article>
           ))}
         </div>
@@ -413,16 +522,21 @@ function App() {
           <p>STIKOM Uyelindo Kupang • Apr 2018 — Mar 2023</p>
         </article>
 
-        <article className="credentialCard" data-reveal>
-          <p className="eyebrow">Additional Website</p>
-          <h2>Academic Partner Reference</h2>
+        <article className="credentialCard businessCard" data-reveal>
+          <p className="eyebrow">My Business</p>
+          <h2>{profile.businessName}</h2>
           <p>
-            Additional professional link:
-            {' '}
-            <a href={profile.academicPartner} target="_blank" rel="noreferrer">
-              websitepieter.vercel.app
-            </a>
+            My professional business website for academic support, digital assistance,
+            consultation, and structured project delivery.
           </p>
+          <div className="businessActions">
+            <a href={profile.businessWebsite} target="_blank" rel="noreferrer">
+              Visit Website
+            </a>
+            <a href={whatsappLink} target="_blank" rel="noreferrer">
+              Chat WhatsApp
+            </a>
+          </div>
         </article>
       </section>
 
@@ -440,6 +554,10 @@ function App() {
               <span>Email</span>
               <strong>{profile.email}</strong>
             </a>
+            <a href={whatsappLink} target="_blank" rel="noreferrer">
+              <span>WhatsApp</span>
+              <strong>{profile.phone}</strong>
+            </a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
               <span>LinkedIn</span>
               <strong>linkedin.com/in/liempy</strong>
@@ -448,13 +566,28 @@ function App() {
               <span>GitHub</span>
               <strong>github.com/liemqt77</strong>
             </a>
-            <a href={profile.academicPartner} target="_blank" rel="noreferrer">
-              <span>Additional Link</span>
-              <strong>websitepieter.vercel.app</strong>
+            <a href={profile.businessWebsite} target="_blank" rel="noreferrer">
+              <span>My Business</span>
+              <strong>{profile.businessName}</strong>
             </a>
           </div>
         </div>
       </section>
+
+      <a
+        className="whatsappFloat"
+        href={whatsappLink}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with Pieter Joki on WhatsApp"
+      >
+        <span className="whatsappPulse" aria-hidden="true" />
+        <span className="whatsappCopy">
+          <small>Need help?</small>
+          <strong>Chat WhatsApp</strong>
+        </span>
+        <span className="whatsappIconWrap"><WhatsAppIcon /></span>
+      </a>
 
       <footer className="footer">
         <span>© {year} {profile.name}</span>
